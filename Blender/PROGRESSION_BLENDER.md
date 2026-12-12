@@ -269,3 +269,10 @@ Vérifications : FBX v007 réimporté : 3 meshes (chaque morceau fermé, 0 arêt
 Budgets : 5 872 triangles (budget 6 000), 1 matériau, 3 textures 1024² (couleur, masque, émission), 31 os.
 Hors périmètre noté : la crête de poils du dos impose aux sacs (B3) une forme qui la contourne ; l'émission demande dans Unity un matériau avec Emission activée.
 À vérifier par moi : mêmes tests dans Unity avec `SK_Gorilla_v007.fbx` (référence conseillée), plus l'émission des yeux et des griffures.
+
+### Mise à jour B1 — v008, sans pics, bras remontés, tête cartoon (2026-12-12, à ta demande)
+Plus de touffes en pointes, de crête ni de cornes ; bras remontés ; tête de singe cartoon (grand masque facial clair, gros yeux lumineux). Griffures runiques gardées.
+Livré (chemins réels) : `Blender/Characters/SK_Gorilla_v008.blend`, `Blender/Characters/Export/SK_Gorilla_v008.fbx`, `Blender/Characters/Textures/T_Gorilla_v008_BC.png`, `T_Gorilla_v008_Mask.png`, `T_Gorilla_v008_E.png`, `Blender/Characters/Renders/SK_Gorilla_v008_front.png`, `_threequarter.png`, `_threequarter_posetest.png`, `_front_noArmL.png`, `Blender/Characters/Scripts/build_SK_Gorilla_v008.py`.
+Vérifications : FBX v008 réimporté : 3 meshes fermés, 31 os, 6 points d'attache sur les bons os ; hauteur 1,384 m.
+Budgets : 5 976 triangles (budget 6 000), 1 matériau, 3 textures 1024², 31 os.
+À vérifier par moi : mêmes tests dans Unity avec `SK_Gorilla_v008.fbx` (référence conseillée).
