@@ -6,6 +6,8 @@ scene = bpy.context.scene
 OUT_DIR = globals().get("OUT_DIR", r"C:/Users/leopr/GRIMCLAW/Blender/Characters/Renders")
 VIEWS = globals().get("VIEWS", ["front", "threequarter"])
 SUFFIX = globals().get("SUFFIX", "")
+NAME = globals().get("NAME", "SK_Gorilla_v001")
+TARGET_Z = globals().get("TARGET_Z", 0.70)
 os.makedirs(OUT_DIR, exist_ok=True)
 
 def ensure(name, kind):
@@ -42,7 +44,7 @@ scene.render.film_transparent = False
 scene.render.image_settings.file_format = 'PNG'
 scene.camera = cam
 
-TARGET = Vector((0, 0, 0.70))
+TARGET = Vector((0, 0, TARGET_Z))
 ANG = {"front": 0, "threequarter": 35, "side": 90, "back": 180}
 written = []
 for v in VIEWS:
@@ -51,7 +53,7 @@ for v in VIEWS:
     cam.location = TARGET + Vector((math.sin(a) * d, -math.cos(a) * d, 0.35))
     direction = TARGET - cam.location
     cam.rotation_euler = direction.to_track_quat('-Z', 'Y').to_euler()
-    path = os.path.join(OUT_DIR, f"SK_Gorilla_v001_{v}{SUFFIX}.png")
+    path = os.path.join(OUT_DIR, f"{NAME}_{v}{SUFFIX}.png")
     scene.render.filepath = path
     bpy.ops.render.render(write_still=True)
     written.append(path)

@@ -114,7 +114,7 @@ Orientation : axes de chaque point alignés sur ceux du personnage dans Unity (h
 
 ### Démembrement
 
-Membres : `ArmL`, `ArmR`, `LegL`, `LegR`. Exemples : `SK_Gorilla_ArmL`, `SM_Gorilla_ArmL_Detached`, `SM_Stump_Shoulder_L_Full`, `SM_Bandage_Wrapped_Shoulder`.
+Membres : `ArmL`, `ArmR` (le gorille n'a pas de jambes depuis B1 v002 ; `LegL`/`LegR` ne servent plus). Exemples : `SK_Gorilla_ArmL`, `SM_Gorilla_ArmL_Detached`, `SM_Stump_Shoulder_L_Full`, `SM_Bandage_Wrapped_Shoulder`.
 
 ---
 
@@ -224,3 +224,11 @@ Problèmes restants / hors périmètre notés :
 - [ ] Masquer un bras (`SK_Gorilla_ArmL`) : aucun trou bizarre.
 - [ ] Les 6 points d'attache sont présents sous les os.
 Validation : 
+
+### Mise à jour B1 — v002 sans jambes (2026-12-12, à ta demande)
+Le gorille n'a plus de jambes : torse flottant + tête + 2 bras. La v001 reste dans le dépôt.
+Livré (chemins réels) : `Blender/Characters/SK_Gorilla_v002.blend`, `Blender/Characters/Export/SK_Gorilla_v002.fbx`, `Blender/Characters/Renders/SK_Gorilla_v002_front.png`, `_threequarter.png`, `_threequarter_posetest.png`, `_front_noArmL.png`, `Blender/Characters/Scripts/build_SK_Gorilla_v002.py`.
+Vérifications : FBX v002 réimporté : 3 meshes fermés (0 arête ouverte), 19 os, 6 points d'attache sur les bons os, hauteur 1,398 m, bas du torse à 0,588 m.
+Budgets : 3 484 triangles (budget 6 000), 1 matériau, textures 256².
+Impact sur la suite : **B2 ne fera que les 2 bras** (moignons d'épaule, bras détachés, bandage d'épaule) ; plus de jambes ni de bandage de hanche. Le critère de B1 devient « les 2 bras sont séparables ».
+À vérifier par moi : mêmes points que ci-dessus, avec `SK_Gorilla_v002.fbx`.
