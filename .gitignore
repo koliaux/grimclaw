@@ -58,3 +58,7 @@ crashlytics-build.properties
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Blender – sauvegardes automatiques
+*.blend1
+*.blend2
