@@ -247,3 +247,10 @@ Livré (chemins réels) : `Blender/Characters/SK_Gorilla_v004.blend`, `Blender/C
 Vérifications : FBX v004 réimporté : 3 meshes fermés (0 arête ouverte, 0 arête non-manifold vérifiées dans Blender), 31 os, 6 points d'attache sur les bons os ; hauteur 1,356 m, envergure estimée 2,72 m ; test de pose avec doigts pliés rendu.
 Budgets : 5 524 triangles (budget 6 000), 1 matériau, textures 1024² (budget 1024²), 31 os (budget 60).
 À vérifier par moi : choisir la version de référence (v004 conseillée), puis mêmes tests dans Unity avec son FBX.
+
+### Mise à jour B1 — v005, bras collés au torse (2026-12-12, à ta demande)
+v004 avec les épaules rentrées dans le torse et les bras plus près du corps. La ressemblance demandée avec le modèle d'un jeu existant n'a pas été faite (risque de copie) ; le style reste propre à GrimClaw.
+Livré (chemins réels) : `Blender/Characters/SK_Gorilla_v005.blend`, `Blender/Characters/Export/SK_Gorilla_v005.fbx`, `Blender/Characters/Textures/T_Gorilla_v005_BC.png`, `Blender/Characters/Textures/T_Gorilla_v005_Mask.png`, `Blender/Characters/Renders/SK_Gorilla_v005_front.png`, `_threequarter.png`, `_threequarter_posetest.png`, `_front_noArmL.png`, `Blender/Characters/Scripts/build_SK_Gorilla_v005.py`.
+Vérifications : FBX v005 réimporté : 3 meshes fermés (0 arête ouverte), 31 os, 6 points d'attache sur les bons os ; hauteur 1,356 m.
+Budgets : 5 524 triangles, 1 matériau, textures 1024², 31 os.
+À vérifier par moi : mêmes tests dans Unity avec `SK_Gorilla_v005.fbx` (référence conseillée).
