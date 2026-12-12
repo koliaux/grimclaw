@@ -240,3 +240,10 @@ Vérifications : FBX v003 réimporté : 3 meshes fermés (0 arête ouverte), 19 
 Budgets : 1 224 triangles (budget 6 000), 1 matériau, textures 256².
 Échelle : l'envergure passe à ~2,72 m (bras longs) au lieu des 2,0 m prévus au B0 ; à confirmer.
 À vérifier par moi : choisir v002 ou v003 comme référence, puis mêmes tests dans Unity avec le FBX choisi.
+
+### Mise à jour B1 — v004, plus soignée, 3 doigts (2026-12-12, à ta demande)
+Version soignée de la v003 : texture de fourrure 1024 cuite (mèches, touffes, occlusion ambiante), UV dépliées, visage plus détaillé (paupières, narines, bouche), mains à 3 doigts + pouce avec 2 os par doigt.
+Livré (chemins réels) : `Blender/Characters/SK_Gorilla_v004.blend`, `Blender/Characters/Export/SK_Gorilla_v004.fbx`, `Blender/Characters/Textures/T_Gorilla_v004_BC.png`, `Blender/Characters/Textures/T_Gorilla_v004_Mask.png`, `Blender/Characters/Renders/SK_Gorilla_v004_front.png`, `_threequarter.png`, `_threequarter_posetest.png` (doigts pliés), `_front_noArmL.png`, `Blender/Characters/Scripts/build_SK_Gorilla_v004.py`.
+Vérifications : FBX v004 réimporté : 3 meshes fermés (0 arête ouverte, 0 arête non-manifold vérifiées dans Blender), 31 os, 6 points d'attache sur les bons os ; hauteur 1,356 m, envergure estimée 2,72 m ; test de pose avec doigts pliés rendu.
+Budgets : 5 524 triangles (budget 6 000), 1 matériau, textures 1024² (budget 1024²), 31 os (budget 60).
+À vérifier par moi : choisir la version de référence (v004 conseillée), puis mêmes tests dans Unity avec son FBX.
