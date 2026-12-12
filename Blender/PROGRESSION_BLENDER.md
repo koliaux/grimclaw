@@ -9,7 +9,7 @@ Dossier d'assets (racine) : `C:\Users\leopr\GRIMCLAW\Blender\` (dans le dépôt,
 
 | Palier | Contenu | Prérequis | Palier Unity | Statut | Validé le |
 |---|---|---|---|---|---|
-| B0 | Inventaire et conventions | Aucun | 0 | TERMINÉ (à valider) | |
+| B0 | Inventaire et conventions | Aucun | 0 | VALIDÉ | 2026-12-12 |
 | B1 | Gorille et rig découpable | B0 | 1 | À FAIRE | |
 | B2 | Membres détachés, moignons et bandage | B1 | 6 | À FAIRE | |
 | B3 | Sac à minerais et minerais | B1 | 4 | À FAIRE | |
@@ -191,4 +191,4 @@ Problèmes restants / hors périmètre notés : connecteur Blender non connecté
 - [ ] Les budgets te conviennent.
 - [ ] La taille du gorille (1,40 m, envergure 2,0 m) te convient.
 - [ ] Le dossier d'assets `Blender/` dans le dépôt te convient.
-Validation : 
+Validation : VALIDÉ le 2026-12-12
