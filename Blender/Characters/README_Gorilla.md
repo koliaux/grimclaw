@@ -1,0 +1,98 @@
+# README d'intégration Unity — Gorille joueur (palier B1, v001)
+
+## 1. Contenu du lot
+
+| Fichier | Type | Version | Rôle |
+|---|---|---|---|
+| `Characters/SK_Gorilla_v001.blend` | Source Blender 5.3 | v001 | Fichier de travail |
+| `Characters/Export/SK_Gorilla_v001.fbx` | FBX | v001 | À importer dans Unity |
+| `Characters/Textures/T_Gorilla_BC.png` | Texture 256×256 | — | Palette de couleurs (couleur de base) |
+| `Characters/Textures/T_Gorilla_Mask.png` | Texture 256×256 (linéaire) | — | Masque couleur joueur : blanc = fourrure teintable, gris 60 % = arcade, noir = peau et yeux |
+| `Characters/Renders/SK_Gorilla_v001_front.png`, `_threequarter.png` | Captures | — | Vue de face et de trois-quarts |
+| `Characters/Renders/SK_Gorilla_v001_threequarter_posetest.png` | Capture | — | Test de pose (bras, avant-bras, tête, cuisse) |
+| `Characters/Renders/SK_Gorilla_v001_front_noArmL.png`, `_threequarter_noArmL.png` | Captures | — | Bras gauche masqué : aucun trou |
+| `Characters/Scripts/build_SK_Gorilla_v001.py` | Script Python | v001 | Reconstruit le gorille de zéro (procédural) |
+| `Characters/Scripts/render_views.py` | Script Python | — | Refait les captures |
+
+## 2. Échelle et axes
+
+- 1 unité = 1 m. Hauteur (sommet du crâne) : **1,398 m**. Largeur en pose A : 1,77 m ; envergure bras tendus estimée : **≈ 2,08 m**. Profondeur : 0,35 m.
+- Export : Forward `-Z`, Up `Y`, *Apply Scalings* `FBX All`, sans *leaf bones*, axe principal des os Y.
+- Dans Blender le gorille regarde vers -Y ; dans Unity il regarde vers +Z.
+- Toutes les transformations d'objets sont à l'identité (position 0, rotation 0, échelle 1).
+
+## 3. Origine (pivot)
+
+Au sol, entre les pieds (0, 0, 0). L'os `B_Root` part de l'origine.
+
+## 4. Points d'attache
+
+Empties exportés comme Transforms enfants des os ; axes alignés sur le personnage (haut +Y, avant +Z dans Unity).
+
+| Nom | Os parent | Position (Blender, m) | Rôle |
+|---|---|---|---|
+| `Head` | `B_Head` | (0, 0, 1,398) sommet du crâne | Chapeaux, couronnes |
+| `Face` | `B_Head` | (0, -0,13, 1,25) devant les yeux | Masques, lunettes |
+| `Back` | `B_Chest` | (0, 0,161, 0,975) entre les omoplates | Sacs, capes |
+| `LeftWrist` | `B_Hand_L` | (0,764, 0, 0,73) | Bracelets, montres |
+| `RightWrist` | `B_Hand_R` | (-0,764, 0, 0,73) | Bracelets, montres |
+| `ToolGrip` | `B_Hand_R` | (-0,82, -0,01, 0,65) sous la paume droite | Pioche, outils tenus |
+
+## 5. Rig
+
+25 os, 4 influences max par sommet (3 en pratique) :
+`B_Root` → `B_Hips` → `B_Spine01` → `B_Spine02` → `B_Chest` → `B_Neck` → `B_Head` ;
+par côté (`_L` / `_R`) : `B_Shoulder` → `B_UpperArm` → `B_Forearm` → `B_Hand` → `B_Fingers` + `B_Thumb` ; `B_Thigh` → `B_Shin` → `B_Foot`.
+Main en « moufle » (doigts groupés + pouce) : simple à piloter par les manettes ; `B_Hand_*` commence au poignet pour suivre directement la position de la manette.
+
+## 6. Découpe pour le démembrement
+
+Le gorille est en **5 meshes fermés** (0 arête ouverte vérifiée après réimport), tous skinnés sur `RIG_Gorilla` :
+
+| Mesh | Os qui le déforment | Triangles |
+|---|---|---|
+| `SK_Gorilla_Body` (tronc, tête, visage) | Hips, Spine01-02, Chest, Neck, Head, Shoulder_L/R | 1 916 |
+| `SK_Gorilla_ArmL` / `SK_Gorilla_ArmR` | Shoulder, UpperArm, Forearm, Hand, Fingers, Thumb | 912 chacun |
+| `SK_Gorilla_LegL` / `SK_Gorilla_LegR` | Hips, Thigh, Shin, Foot | 704 chacune |
+
+Le corps a des « bosses » d'épaule et de hanche fermées sous les membres : désactiver le `SkinnedMeshRenderer` d'un membre ne laisse aucun trou. Les moignons (3 niveaux de gore) viennent au palier B2.
+
+## 7. Matériaux et textures
+
+| Matériau | Textures | Taille | Shader Unity conseillé |
+|---|---|---|---|
+| `M_Gorilla` (unique, 1 draw call par partie) | `T_Gorilla_BC` (+ `T_Gorilla_Mask` pour la teinte joueur) | 256 | URP/Simple Lit, filtrage **Point**, sans mipmaps flous |
+
+Les UV sont en **palette** : chaque face pointe vers une case de couleur unie. Elles se chevauchent volontairement (exception à la règle des UV, voulue pour ce style). La teinte joueur demandera au palier Unity un petit shader (ou Shader Graph) : `couleur = lerp(BC, BC × couleurJoueur, Mask)`.
+Aucune transparence.
+
+## 8. Colliders
+
+Non inclus dans le FBX : pour un avatar joueur, les colliders se posent dans Unity sur les os (capsules sur `B_UpperArm`/`B_Forearm`, sphère sur `B_Head`, capsule sur le tronc). Les membres détachés auront leur collider simple au palier B2.
+
+## 9. LOD
+
+Pas de LOD en v001 (5 148 triangles au total, sous le budget de 6 000). LOD1 / LOD2 prévus à la passe d'optimisation B15 si besoin.
+
+## 10. Budgets mesurés
+
+| Élément | Triangles | Matériaux | Textures | Os |
+|---|---|---|---|---|
+| Gorille complet | **5 148** / budget 6 000 | 1 / budget 1 | 256² / budget 1024² | 25 / budget 60 |
+
+## 11. Import dans Unity (pas à pas)
+
+1. Copier `Export/SK_Gorilla_v001.fbx` dans `Assets/Grimclaw/Art/Characters/SK_Gorilla.fbx` et les deux PNG dans `Assets/Grimclaw/Art/Characters/Textures/`.
+2. Model : *Scale Factor* 1, *Convert Units* coché, *Bake Axis Conversion* coché, *Import Cameras/Lights* décochés.
+3. Rig : **Generic** pour commencer (Humanoid possible plus tard : les os principaux s'y prêtent), *Avatar* : *Create From This Model*.
+4. Animation : rien à importer en v001.
+5. Materials : *Extract Materials*, assigner `T_Gorilla_BC` en Base Map ; texture en filtrage Point.
+6. Poser le gorille à côté d'un cube de 1 m.
+
+## 12. À vérifier par toi (Unity / casque)
+
+- [ ] Le style te plaît (captures de face et de trois-quarts).
+- [ ] Le FBX s'importe dans Unity à la bonne taille à côté d'un cube de 1 m (environ 1,4 cube de haut).
+- [ ] Désactiver `SK_Gorilla_ArmL` : aucun trou bizarre.
+- [ ] Les 6 Transforms `Head`, `Face`, `Back`, `LeftWrist`, `RightWrist`, `ToolGrip` apparaissent sous les os.
+- [ ] Faire tourner `B_UpperArm_L` dans l'Inspector : le bras suit proprement.

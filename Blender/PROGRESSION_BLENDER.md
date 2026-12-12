@@ -10,7 +10,7 @@ Dossier d'assets (racine) : `C:\Users\leopr\GRIMCLAW\Blender\` (dans le dépôt,
 | Palier | Contenu | Prérequis | Palier Unity | Statut | Validé le |
 |---|---|---|---|---|---|
 | B0 | Inventaire et conventions | Aucun | 0 | VALIDÉ | 2026-12-12 |
-| B1 | Gorille et rig découpable | B0 | 1 | À FAIRE | |
+| B1 | Gorille et rig découpable | B0 | 1 | TERMINÉ (à valider) | |
 | B2 | Membres détachés, moignons et bandage | B1 | 6 | À FAIRE | |
 | B3 | Sac à minerais et minerais | B1 | 4 | À FAIRE | |
 | B4 | Pioches | B1 | 4 | À FAIRE | |
@@ -192,3 +192,35 @@ Problèmes restants / hors périmètre notés : connecteur Blender non connecté
 - [ ] La taille du gorille (1,40 m, envergure 2,0 m) te convient.
 - [ ] Le dossier d'assets `Blender/` dans le dépôt te convient.
 Validation : VALIDÉ le 2026-12-12
+
+---
+
+## Palier B1 — Gorille et rig découpable
+Date : 2026-12-12
+Statut : TERMINÉ
+Livré (chemins réels) :
+- `Blender/Characters/SK_Gorilla_v001.blend`
+- `Blender/Characters/Export/SK_Gorilla_v001.fbx`
+- `Blender/Characters/Textures/T_Gorilla_BC.png`, `Blender/Characters/Textures/T_Gorilla_Mask.png`
+- `Blender/Characters/README_Gorilla.md`
+- `Blender/Characters/Renders/SK_Gorilla_v001_front.png`, `_threequarter.png`, `_threequarter_posetest.png`, `_front_noArmL.png`, `_threequarter_noArmL.png`
+- `Blender/Characters/Scripts/build_SK_Gorilla_v001.py` (reconstruit le gorille), `Blender/Characters/Scripts/render_views.py`
+Vérifications faites (pivot, échelle, normales, UV, export) :
+- Pivot au sol entre les pieds ; transformations à l'identité ; hauteur 1,398 m, envergure estimée 2,08 m.
+- FBX réimporté dans un Blender vierge : 5 meshes, 25 os, 6 points d'attache avec le bon os parent, 1 matériau, mêmes dimensions, 0 arête ouverte sur chaque mesh (tous fermés).
+- Normales : orientées vers l'extérieur (générées par le modificateur Skin), contrôlées sur les rendus.
+- UV : palette (chevauchement voulu, voir README).
+- Rig : test de pose rendu (bras, avant-bras, tête, cuisse) ; bras gauche masqué rendu sans trou.
+Budgets (triangles, matériaux, textures) : 5 148 triangles (budget 6 000), 1 matériau, textures 256×256, 25 os.
+Problèmes restants / hors périmètre notés :
+- Pas de test d'import dans Unity fait de mon côté (à faire par toi).
+- Limite peau/fourrure en escalier aux poignets et chevilles (palette par face) : acceptable en style low-poly, à lisser si tu veux.
+- Main en moufle (pas de doigts séparés) : choix de simplicité pour le suivi des manettes.
+- Teinte couleur joueur : nécessite un petit shader côté Unity (masque fourni).
+- LOD1/LOD2 et colliders d'avatar : renvoyés à B15 / côté Unity.
+À vérifier par moi (dans Unity ou sur casque) :
+- [ ] Les captures de face et de trois-quarts : le style te plaît ?
+- [ ] FBX importé dans Unity à côté d'un cube de 1 m : bonne taille ?
+- [ ] Masquer un bras (`SK_Gorilla_ArmL`) : aucun trou bizarre.
+- [ ] Les 6 points d'attache sont présents sous les os.
+Validation : 
