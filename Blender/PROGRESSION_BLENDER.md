@@ -232,3 +232,11 @@ Vérifications : FBX v002 réimporté : 3 meshes fermés (0 arête ouverte), 19 
 Budgets : 3 484 triangles (budget 6 000), 1 matériau, textures 256².
 Impact sur la suite : **B2 ne fera que les 2 bras** (moignons d'épaule, bras détachés, bandage d'épaule) ; plus de jambes ni de bandage de hanche. Le critère de B1 devient « les 2 bras sont séparables ».
 À vérifier par moi : mêmes points que ci-dessus, avec `SK_Gorilla_v002.fbx`.
+
+### Mise à jour B1 — v003, style du genre réinterprété (2026-12-12, à ta demande)
+D'après ton image de référence, sans recopier le modèle d'un jeu existant : facettes low-poly, bras très longs pendants, dos voûté, tête en avant, visage et plastron clairs, couleurs GrimClaw (fourrure gris sombre teintable, yeux ambre, arcade sombre).
+Livré (chemins réels) : `Blender/Characters/SK_Gorilla_v003.blend`, `Blender/Characters/Export/SK_Gorilla_v003.fbx`, `Blender/Characters/Renders/SK_Gorilla_v003_front.png`, `_threequarter.png`, `_threequarter_posetest.png`, `_front_noArmL.png`, `Blender/Characters/Scripts/build_SK_Gorilla_v003.py` ; `Blender/Characters/Textures/T_Gorilla_BC.png` complétée d'une case claire (sans effet sur v001/v002).
+Vérifications : FBX v003 réimporté : 3 meshes fermés (0 arête ouverte), 19 os, 6 points d'attache sur les bons os ; hauteur 1,355 m ; test de pose et bras masqué rendus.
+Budgets : 1 224 triangles (budget 6 000), 1 matériau, textures 256².
+Échelle : l'envergure passe à ~2,72 m (bras longs) au lieu des 2,0 m prévus au B0 ; à confirmer.
+À vérifier par moi : choisir v002 ou v003 comme référence, puis mêmes tests dans Unity avec le FBX choisi.

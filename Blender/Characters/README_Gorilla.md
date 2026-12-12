@@ -1,6 +1,8 @@
 # README d'intégration Unity — Gorille joueur (palier B1)
 
-> **Version à utiliser : v002 (sans jambes)**, demandée le 12/12/2026 : le gorille n'a qu'un torse flottant, une tête et deux bras, comme dans les jeux de locomotion aux mains. La v001 (avec jambes) est conservée mais n'est plus la référence.
+> **Nouvelle proposition : v003 (12/12/2026)**, style du genre réinterprété : facettes low-poly (ombrage plat), bras très longs qui pendent presque jusqu'au sol, dos voûté, tête en avant, visage et plastron clairs. Fichiers `SK_Gorilla_v003.blend`, `Export/SK_Gorilla_v003.fbx`, `Renders/SK_Gorilla_v003_*.png`, `Scripts/build_SK_Gorilla_v003.py`. 3 meshes fermés (Body 808, ArmL 208, ArmR 208 = **1 224 triangles**), 19 os, mêmes 6 points d'attache (Head à 1,352 m, LeftWrist/RightWrist à 0,295 m, ToolGrip à 0,15 m). Hauteur 1,355 m, envergure bras tendus estimée **2,72 m**. La palette `T_Gorilla_BC` gagne une case « clair » (case 5) utilisée seulement par la v003 : les v001/v002 ne changent pas d'aspect.
+>
+> **Version précédente : v002 (sans jambes)**, demandée le 12/12/2026 : le gorille n'a qu'un torse flottant, une tête et deux bras, comme dans les jeux de locomotion aux mains. La v001 (avec jambes) est conservée mais n'est plus la référence.
 >
 > Différences v002 : fichiers `SK_Gorilla_v002.blend`, `Export/SK_Gorilla_v002.fbx`, captures `Renders/SK_Gorilla_v002_*.png`, script `Scripts/build_SK_Gorilla_v002.py` ; **3 meshes** (`SK_Gorilla_Body` 1 660 tris, `SK_Gorilla_ArmL` / `ArmR` 912 tris chacun) = **3 484 triangles** ; **19 os** (plus de `B_Thigh`, `B_Shin`, `B_Foot`) ; bas du torse fermé et arrondi à 0,588 m du sol. Le sol virtuel reste à z = 0 et les yeux à ~1,25 m : l'origine est sous le torse, au niveau du sol du joueur. Points d'attache, matériau, textures et axes identiques à la v001. Les sections ci-dessous décrivent la v001 ; tout ce qui concerne les jambes ne s'applique plus.
 
