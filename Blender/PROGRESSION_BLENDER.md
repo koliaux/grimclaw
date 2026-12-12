@@ -254,3 +254,10 @@ Livré (chemins réels) : `Blender/Characters/SK_Gorilla_v005.blend`, `Blender/C
 Vérifications : FBX v005 réimporté : 3 meshes fermés (0 arête ouverte), 31 os, 6 points d'attache sur les bons os ; hauteur 1,356 m.
 Budgets : 5 524 triangles, 1 matériau, textures 1024², 31 os.
 À vérifier par moi : mêmes tests dans Unity avec `SK_Gorilla_v005.fbx` (référence conseillée).
+
+### Mise à jour B1 — v006, plus massive et expressive (2026-12-12, à ta demande)
+Tête plus grosse et expressive, épaules massives, torse sculpté (pectoraux + ventre), fourrure plus contrastée. Style propre à GrimClaw (aucune reprise du modèle d'un autre jeu).
+Livré (chemins réels) : `Blender/Characters/SK_Gorilla_v006.blend`, `Blender/Characters/Export/SK_Gorilla_v006.fbx`, `Blender/Characters/Textures/T_Gorilla_v006_BC.png`, `Blender/Characters/Textures/T_Gorilla_v006_Mask.png`, `Blender/Characters/Renders/SK_Gorilla_v006_front.png`, `_threequarter.png`, `_threequarter_posetest.png`, `_front_noArmL.png`, `Blender/Characters/Scripts/build_SK_Gorilla_v006.py`.
+Vérifications : FBX v006 réimporté : 3 meshes fermés (0 arête ouverte, 0 non-manifold), 31 os, 6 points d'attache sur les bons os ; hauteur 1,384 m.
+Budgets : 5 884 triangles (budget 6 000), 1 matériau, textures 1024², 31 os.
+À vérifier par moi : mêmes tests dans Unity avec `SK_Gorilla_v006.fbx` (référence conseillée).
